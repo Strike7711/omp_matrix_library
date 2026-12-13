@@ -493,7 +493,6 @@ inline void shifted_qr_step(ComplexMatrix& h,
         }
     }
 
-    // The exact QR similarity preserves Hessenberg form. Remove round-off fill below it.
     for (std::size_t i = 0; i < active_size; ++i) {
         for (std::size_t j = 0; j + 1 < i; ++j) h(i, j) = Complex{};
     }
@@ -506,7 +505,7 @@ inline bool is_finite(const Matrix& matrix) {
     return true;
 }
 
-} // namespace detail
+}
 
 inline Matrix inverse_serial(const Matrix& matrix, double tolerance = 1e-12) {
     return detail::inverse_impl(matrix, false, tolerance);
@@ -524,10 +523,6 @@ struct EigenResult {
     bool converged = false;
 };
 
-// Shifted complex QR algorithm. The real input is converted to complex arithmetic,
-// so real matrices with complex-conjugate eigenvalue pairs are supported.
-// This implementation first reduces the matrix to Hessenberg form, then uses
-// Wilkinson shifts and deflation of small subdiagonal entries.
 inline EigenResult eigenvalues_qr_impl(const Matrix& matrix,
                                       bool use_openmp,
                                       double tolerance = 1e-12,
@@ -570,8 +565,6 @@ inline EigenResult eigenvalues_qr_impl(const Matrix& matrix,
 
     if (active == 1) result.converged = true;
 
-    // Do not expose the diagonal of an unconverged Hessenberg block as eigenvalues:
-    // those diagonal entries are not guaranteed to be spectral approximations.
     if (!result.converged) return result;
 
     // The diagonal of the converged triangular matrix contains all eigenvalues.
@@ -602,4 +595,4 @@ inline Matrix operator*(const Matrix& a, const Matrix& b) { return multiply_omp(
 inline Vector operator*(const Matrix& a, const Vector& x) { return multiply_omp(a, x); }
 inline Matrix inverse(const Matrix& matrix) { return inverse_omp(matrix); }
 
-} // namespace linalg
+}
