@@ -1,0 +1,8 @@
+build/
+cmake-build-*/
+*.exe
+*.o
+*.obj
+*.dll
+*.a
+.vscode/.browse.VC.db*

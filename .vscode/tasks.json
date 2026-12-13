@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "CMake: configure Release",
+      "type": "shell",
+      "command": "cmake -S . -B build -DCMAKE_BUILD_TYPE=Release",
+      "windows": {
+        "command": "cmake -S . -B build -G \"MinGW Makefiles\" -DCMAKE_BUILD_TYPE=Release"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "CMake: build",
+      "type": "shell",
+      "command": "cmake --build build --config Release",
+      "dependsOn": "CMake: configure Release",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "Run demo",
+      "type": "shell",
+      "command": "./build/demo",
+      "windows": { "command": ".\\build\\demo.exe" },
+      "dependsOn": "CMake: build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run benchmark (5 repetitions)",
+      "type": "shell",
+      "command": "./build/benchmark 5 180",
+      "windows": { "command": ".\\build\\benchmark.exe 5 180" },
+      "dependsOn": "CMake: build",
+      "problemMatcher": []
+    }
+  ]
+}
